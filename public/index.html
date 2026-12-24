@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluasi Praktikum - Pertemuan 12</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; line-height: 1.6; }
+    button { padding: 8px 14px; margin-right: 8px; cursor: pointer; }
+    pre { background: #f4f4f5; padding: 14px; border-radius: 6px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h2>Evaluasi Tugas Praktikum: Integrasi Ekosistem & Modularitas</h2>
+  <p>Uji endpoint API berbasis arsitektur <code>routes/</code> dan <code>controllers/</code>:</p>
+  <button onclick="ujiEndpoint('/api/status')">Cek /api/status</button>
+  <button onclick="ujiEndpoint('/api/mahasiswa-eksternal')">Cek /api/mahasiswa-eksternal (Axios)</button>
+  <pre id="output">Klik salah satu tombol di atas untuk melihat respons JSON...</pre>
+
+  <script>
+    async function ujiEndpoint(url) {
+      const out = document.getElementById('output');
+      out.textContent = 'Memuat...';
+      const res = await fetch(url);
+      const data = await res.json();
+      out.textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
